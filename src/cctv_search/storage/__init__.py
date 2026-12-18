@@ -1,0 +1,1 @@
+"""Metadata and index persistence."""
