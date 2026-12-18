@@ -2,7 +2,7 @@
 
 Natural-language search over CCTV video archives using computer vision and vision-language models.
 
-> **Status:** early development. The repository currently contains the project scaffold; the end-to-end search pipeline is not implemented yet.
+> **Status:** early development. The repository currently contains the project scaffold; the end-to-end search pipeline and web application are not implemented yet.
 
 ## Planned MVP
 
@@ -26,9 +26,9 @@ The first version focuses on visual similarity (for example, “a person wearing
 
 No paid APIs or cloud services are required by the planned local-first workflow.
 
-## Getting started
+## Getting started (Windows, native Python)
 
-Create and activate a Python 3.11 virtual environment, then install dependencies:
+Create and activate a Python 3.11 virtual environment:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -40,6 +40,7 @@ Install PyTorch with a CUDA build compatible with your NVIDIA driver by followin
 
 ```powershell
 pip install -r requirements.txt
+pip install -e .
 ```
 
 Run tests:
@@ -48,7 +49,18 @@ Run tests:
 python -m pytest
 ```
 
-The application entry point and processing pipeline are being built incrementally and are not available in this scaffold yet.
+## Docker (CPU-only development environment)
+
+Docker is an alternative reproducible environment for contributors who do not need GPU acceleration. From the repository root:
+
+```bash
+docker build -t cctv-intelligence-search .
+docker run --rm cctv-intelligence-search
+```
+
+The current image runs the test suite by default. It does **not** launch a web app yet because the application entry point is still under development. See [Docker documentation](docs/DOCKER.md) for details and GPU limitations.
+
+For NVIDIA GPU development, use the native setup above for now. A separate CUDA-enabled container can be added once the application pipeline is ready.
 
 ## Project layout
 
