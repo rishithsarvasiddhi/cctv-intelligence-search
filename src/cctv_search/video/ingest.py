@@ -34,16 +34,16 @@ class ExtractedFrame:
 
 
 def _open_capture(path: str | Path):
+    source = Path(path).expanduser()
+    if not source.is_file():
+        raise VideoIngestionError(f"Video file does not exist: {source}")
+
     try:
         import cv2
     except ImportError as exc:  # pragma: no cover
         raise VideoIngestionError(
             "OpenCV is required for video ingestion. Install requirements.txt."
         ) from exc
-
-    source = Path(path).expanduser()
-    if not source.is_file():
-        raise VideoIngestionError(f"Video file does not exist: {source}")
 
     capture = cv2.VideoCapture(str(source))
     if not capture.isOpened():
