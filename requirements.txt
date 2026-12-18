@@ -1,0 +1,8 @@
+# Install a CUDA-enabled PyTorch build separately using https://pytorch.org/get-started/locally/
+streamlit>=1.40,<2
+opencv-python>=4.10,<5
+ultralytics>=8.3,<9
+open-clip-torch>=2.26,<3
+numpy>=1.26,<3
+Pillow>=10,<13
+pytest>=8,<10
