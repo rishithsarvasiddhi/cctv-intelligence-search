@@ -2,7 +2,7 @@
 
 Natural-language search over CCTV video archives using computer vision and vision-language models.
 
-> **Status:** early development. The repository currently contains the project scaffold; the end-to-end search pipeline and web application are not implemented yet.
+> **Status:** early development. The repository currently contains the project scaffold and video ingestion; the end-to-end search pipeline and web application are not implemented yet.
 
 ## Planned MVP
 
@@ -26,9 +26,39 @@ The first version focuses on visual similarity (for example, “a person wearing
 
 No paid APIs or cloud services are required by the planned local-first workflow.
 
-## Getting started (Windows, native Python)
+## Getting started
 
-Create and activate a Python 3.11 virtual environment:
+### Option A: Docker (recommended for team development)
+
+Docker provides the Python environment inside a container. Contributors using Docker only need a regular cloned repository folder; they do not need to install Python or create a host virtual environment.
+
+Choose the CPU environment for broad compatibility:
+
+```bash
+docker compose -f compose.cpu.yaml build
+docker compose -f compose.cpu.yaml run --rm dev
+```
+
+Or choose the CUDA environment if the host has an NVIDIA GPU and Docker GPU passthrough is configured:
+
+```bash
+docker compose -f compose.cuda.yaml build
+docker compose -f compose.cuda.yaml run --rm dev
+```
+
+Both commands open a development shell with the repository mounted at `/workspace`. Run tests inside the shell with:
+
+```bash
+python -m pytest -v
+```
+
+See [Docker development environments](docs/DOCKER.md) for prerequisites, GPU verification, and troubleshooting.
+
+### Option B: Native Python 3.11
+
+If you prefer not to use Docker, create and activate a virtual environment.
+
+Windows PowerShell:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -39,28 +69,15 @@ python -m pip install --upgrade pip
 Install PyTorch with a CUDA build compatible with your NVIDIA driver by following the [official PyTorch selector](https://pytorch.org/get-started/locally/). Then install the project dependencies:
 
 ```powershell
-pip install -r requirements.txt
-pip install -e .
+python -m pip install -r requirements.txt
+python -m pip install -e .
 ```
 
 Run tests:
 
 ```powershell
-python -m pytest
+python -m pytest -v
 ```
-
-## Docker (CPU-only development environment)
-
-Docker is an alternative reproducible environment for contributors who do not need GPU acceleration. From the repository root:
-
-```bash
-docker build -t cctv-intelligence-search .
-docker run --rm cctv-intelligence-search
-```
-
-The current image runs the test suite by default. It does **not** launch a web app yet because the application entry point is still under development. See [Docker documentation](docs/DOCKER.md) for details and GPU limitations.
-
-For NVIDIA GPU development, use the native setup above for now. A separate CUDA-enabled container can be added once the application pipeline is ready.
 
 ## Project layout
 

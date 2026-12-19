@@ -1,0 +1,14 @@
+services:
+  dev:
+    image: cctv-intelligence-search:cpu-dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      PYTHONPATH: /workspace/src
+    stdin_open: true
+    tty: true
+    command: ["bash"]
