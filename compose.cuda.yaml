@@ -1,6 +1,6 @@
 services:
   dev:
-    image: cctv-intelligence-search:cuda-dev
+    image: ghcr.io/rishithsarvasiddhi/cctv-intelligence-search:cuda
     build:
       context: .
       dockerfile: Dockerfile.cuda
