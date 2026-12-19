@@ -1,0 +1,34 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/workspace/src
+
+WORKDIR /workspace
+
+# Runtime libraries required by OpenCV and video tooling.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    libglib2.0-0 \
+    libgl1 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    bash \
+    && rm -rf /var/lib/apt/lists/*
+
+# Match the CUDA-enabled PyTorch versions verified in the project's Windows setup.
+# The NVIDIA container runtime supplies GPU device access from the host.
+RUN python -m pip install --upgrade pip \
+    && python -m pip install torch==2.14.1 torchvision==0.29.1 \
+       --index-url https://download.pytorch.org/whl/cu132
+
+COPY requirements.txt pyproject.toml README.md LICENSE ./
+COPY src ./src
+COPY tests ./tests
+
+RUN python -m pip install -r requirements.txt \
+    && python -m pip install --no-deps -e .
+
+CMD ["bash"]

@@ -1,0 +1,21 @@
+services:
+  dev:
+    image: cctv-intelligence-search:cuda-dev
+    build:
+      context: .
+      dockerfile: Dockerfile.cuda
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      PYTHONPATH: /workspace/src
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    stdin_open: true
+    tty: true
+    command: ["bash"]

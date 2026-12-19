@@ -1,4 +1,4 @@
-name: Tests
+name: Tests and Docker builds
 
 on:
   push:
@@ -19,4 +19,29 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
       - name: Run tests
-        run: python -m pytest
+        run: python -m pytest -v
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build CPU development image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: cctv-intelligence-search:cpu-dev
+          cache-from: type=gha,scope=cpu
+          cache-to: type=gha,mode=max,scope=cpu
+      - name: Build CUDA development image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile.cuda
+          push: false
+          tags: cctv-intelligence-search:cuda-dev
+          cache-from: type=gha,scope=cuda
+          cache-to: type=gha,mode=max,scope=cuda
