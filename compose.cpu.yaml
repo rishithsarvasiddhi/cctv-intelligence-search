@@ -1,6 +1,6 @@
 services:
   dev:
-    image: cctv-intelligence-search:cpu-dev
+    image: ghcr.io/rishithsarvasiddhi/cctv-intelligence-search:cpu
     build:
       context: .
       dockerfile: Dockerfile
