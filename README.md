@@ -32,18 +32,25 @@ No paid APIs or cloud services are required by the planned local-first workflow.
 
 Docker provides the Python environment inside a container. Contributors using Docker only need a regular cloned repository folder; they do not need to install Python or create a host virtual environment.
 
-Choose the CPU environment for broad compatibility:
+Clone the repository:
 
 ```bash
-docker compose -f compose.cpu.yaml build
-docker compose -f compose.cpu.yaml run --rm dev
+git clone https://github.com/rishithsarvasiddhi/cctv-intelligence-search.git
+cd cctv-intelligence-search
 ```
 
-Or choose the CUDA environment if the host has an NVIDIA GPU and Docker GPU passthrough is configured:
+For machines without an NVIDIA GPU, pull and start the CPU image:
 
 ```bash
-docker compose -f compose.cuda.yaml build
-docker compose -f compose.cuda.yaml run --rm dev
+docker compose -f compose.cpu.yaml pull
+docker compose -f compose.cpu.yaml run --rm --no-build dev
+```
+
+For NVIDIA GPU machines with Docker GPU passthrough configured, pull and start the CUDA image:
+
+```bash
+docker compose -f compose.cuda.yaml pull
+docker compose -f compose.cuda.yaml run --rm --no-build dev
 ```
 
 Both commands open a development shell with the repository mounted at `/workspace`. Run tests inside the shell with:
@@ -51,6 +58,8 @@ Both commands open a development shell with the repository mounted at `/workspac
 ```bash
 python -m pytest -v
 ```
+
+To build locally from source instead of pulling the published image, use `docker compose -f compose.cpu.yaml build` or `docker compose -f compose.cuda.yaml build` before running the corresponding Compose service without `--no-build`.
 
 See [Docker development environments](docs/DOCKER.md) for prerequisites, GPU verification, and troubleshooting.
 
