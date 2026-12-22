@@ -2,7 +2,7 @@
 
 Natural-language search over CCTV video archives using computer vision and vision-language models.
 
-> **Status:** early development. The repository currently contains the project scaffold and video ingestion; the end-to-end search pipeline and web application are not implemented yet.
+> **Status:** early development. Video ingestion, OpenCLIP embedding utilities, and foundational temporal/spatial analysis are implemented. The end-to-end indexing/search pipeline and web application are still in progress.
 
 ## Planned MVP
 
@@ -14,6 +14,16 @@ Natural-language search over CCTV video archives using computer vision and visio
 6. Show ranked evidence frames and timestamps in a local web interface.
 
 The first version focuses on visual similarity (for example, “a person wearing a blue shirt” or “a white car”). Temporal/action queries will only be supported when explicit tracking or temporal logic has been implemented and validated.
+
+## Implemented foundations
+
+- Video metadata inspection and timestamp-preserving frame extraction.
+- OpenCLIP model loading and batched image/text embedding generation.
+- Generic sliding temporal windows for timestamped observations.
+- Camera-specific polygon regions for doors, entrances, exits, restricted areas, and custom zones.
+- Tracked-object trajectory grouping and motion summaries, including pixel displacement, path length, speed, and image-coordinate direction.
+
+Motion summaries are low-level measurements, not action recognition. Speeds are in pixels per second; physical speed requires camera calibration. Region-relative events such as “approaching a door” will be built on top of these foundations and validated separately.
 
 ## Planned stack
 
@@ -95,6 +105,7 @@ src/cctv_search/
   video/        # video validation and frame sampling
   detection/    # object detection and tracking
   embeddings/   # image-text feature extraction
+  temporal/     # windows, camera regions, trajectories, motion
   search/       # similarity retrieval and ranking
   storage/      # SQLite metadata and index persistence
 tests/
