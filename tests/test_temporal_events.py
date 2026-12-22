@@ -109,7 +109,11 @@ def test_multiple_regions_are_evaluated_and_events_sorted():
     assert [
         (event.region_id, event.event_type, event.timestamp_seconds)
         for event in events
-    ] == [("door-a", "entered", 1.0), ("restricted-a", "entered", 2.0)]
+    ] == [
+        ("door-a", "entered", 1.0),
+        ("door-a", "exited", 2.0),
+        ("restricted-a", "entered", 2.0),
+    ]
 
 
 def test_starting_inside_does_not_create_false_entry():
