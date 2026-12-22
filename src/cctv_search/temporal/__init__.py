@@ -1,5 +1,6 @@
 """Temporal and spatial utilities for timestamped video observations."""
 
+from .events import RegionEvent, detect_region_events
 from .motion import MotionSummary, analyse_trajectory
 from .regions import Camera, Region
 from .trajectory import Trajectory, bbox_center, build_trajectories
@@ -9,10 +10,12 @@ __all__ = [
     "Camera",
     "MotionSummary",
     "Region",
+    "RegionEvent",
     "TemporalWindow",
     "Trajectory",
     "analyse_trajectory",
     "bbox_center",
     "build_trajectories",
+    "detect_region_events",
     "iter_sliding_windows",
 ]
