@@ -22,8 +22,9 @@ The first version focuses on visual similarity (for example, “a person wearing
 - Generic sliding temporal windows for timestamped observations.
 - Camera-specific polygon regions for doors, entrances, exits, restricted areas, and custom zones.
 - Tracked-object trajectory grouping and motion summaries, including pixel displacement, path length, speed, and image-coordinate direction.
+- Region-relative event detection for entering, exiting, and approaching camera-defined regions.
 
-Motion summaries are low-level measurements, not action recognition. Speeds are in pixels per second; physical speed requires camera calibration. Region-relative events such as “approaching a door” will be built on top of these foundations and validated separately.
+Motion summaries and region events are geometric measurements, not action or intent recognition. Speeds and region distances are in pixels; physical measurements require camera calibration. Approach detection is a simple distance-reduction heuristic and must be validated on representative footage.
 
 ## Planned stack
 
@@ -105,7 +106,7 @@ src/cctv_search/
   video/        # video validation and frame sampling
   detection/    # object detection and tracking
   embeddings/   # image-text feature extraction
-  temporal/     # windows, camera regions, trajectories, motion
+  temporal/     # windows, camera regions, trajectories, motion, events
   search/       # similarity retrieval and ranking
   storage/      # SQLite metadata and index persistence
 tests/
